@@ -5,6 +5,8 @@ import requests
 import singer
 import argparse
 from singer import bookmarks, metrics, metadata
+
+from tap_claude_code import nango
 from datetime import datetime, timedelta
 from dateutil import parser
 
@@ -317,6 +319,9 @@ def main():
     config_path = path_args.config
 
     args = singer.utils.parse_args(REQUIRED_CONFIG_KEYS)
+
+    if nango.uses_nango(args.config):
+        args.config["api_key"] = nango.nango_api_key(args.config)
 
     if not args.config.get("api_key"):
         if os.getenv("CLAUDE_CODE_ADMIN_API_KEY") is not None:
