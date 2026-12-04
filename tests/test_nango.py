@@ -36,7 +36,7 @@ class TestNangoApiKey(unittest.TestCase):
         self.assertEqual(nango.nango_api_key(NANGO_CONFIG), "key-1")
         args, kwargs = mock_get.call_args
         self.assertTrue(args[0].endswith("/connection/conn-1"))
-        self.assertEqual(kwargs["params"], {"provider_config_key": "anthropic"})
+        self.assertEqual(kwargs["params"], {"provider_config_key": "anthropic-admin"})
         self.assertEqual(kwargs["headers"]["Authorization"], "Bearer secret")
 
     def test_custom_provider_config_key(self, mock_get):

@@ -5,7 +5,7 @@ import requests
 
 NANGO_API_URL = "https://api.nango.dev"
 NANGO_REQUEST_TIMEOUT = 30
-DEFAULT_PROVIDER_CONFIG_KEY = "anthropic"
+DEFAULT_PROVIDER_CONFIG_KEY = "anthropic-admin"
 
 
 class NangoServerError(Exception):
